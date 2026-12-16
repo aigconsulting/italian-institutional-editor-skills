@@ -335,6 +335,29 @@ class CommonStatusTests(Base):
                                                             [SRC, UNSEEN])
         self.ok(mixed)
 
+    def test_successive_versions_vs_conflict(self):
+        """Prova cieca 1, tema 3: versioni successive non sono un conflitto; due copie della stessa versione sì.
+
+        Il validatore non distingue i due casi (regola nella SKILL): controlla che il conflitto abbia due
+        riferimenti distinti e almeno un testo esaminato."""
+        v3 = dict(SRC2, ref="Determina di prova, versione 3 del 2026-11-20, testo incollato", date="2026-11-20")
+        later = V("La spesa complessiva è di € 12.040,00.", v3)
+        self.ok(self.fix_r4(later))
+        copies = entry(None, "CONFLITTO_FONTI", "Copia della ragioneria: «€ 12.400,00»; copia della segreteria: «€ 12.040,00».",
+                       [dict(SRC, ref="Determina di prova, versione 3, copia della ragioneria"),
+                        dict(SRC, ref="Determina di prova, versione 3, copia della segreteria")])
+        self.ok(self.row1("testo_originale", copies, row=3))
+        same = copy.deepcopy(copies)
+        same["sources"][1]["ref"] = same["sources"][0]["ref"]
+        self.bad(self.row1("testo_originale", same, row=3), "CONFLITTO_FONTI")
+
+    def fix_r4(self, original):
+        """R4 con testo verificato: la domanda sull'allegato non serve più e l'esito diventa COMPLETO."""
+        d = self.row1("testo_originale", original, row=3)
+        d["rows"][3]["data"]["verifica_necessaria"] = NA("Nessuna modifica proposta.")
+        d["questions"], d["outcome"], d["outcome_reason"] = [], "COMPLETO", None
+        return d
+
     def test_decisione_approvata_requires_reference(self):
         self.bad(self.row1("tipo_modifica", entry("linguistica", "DECISIONE_APPROVATA", "Approvata.")), "approvazione")
         self.ok(self.row1("tipo_modifica", entry("linguistica", "DECISIONE_APPROVATA", "Approvata dal dirigente.",
