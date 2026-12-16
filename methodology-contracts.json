@@ -14,7 +14,115 @@
       "facts": ["testo_originale"],
       "source_fields": ["posizione"],
       "quoted_fields": ["testo_originale", "testo_proposto"],
-      "rules": []
+      "rules": [
+        {
+          "id": "IE1-solo-testo-incollato",
+          "type": "allowed_status",
+          "fields": ["testo_originale"],
+          "statuses": ["VERIFICATO", "DA_CONFERMARE", "CONFLITTO_FONTI", "MANCANTE"],
+          "message": "testo_originale è solo testo incollato ed esaminato (VERIFICATO); testo incollato senza data completa è DA_CONFERMARE, due testi diversi dello stesso documento sono CONFLITTO_FONTI, testo non incollato è MANCANTE",
+          "why": "Brief, decisione 6: l'editor rivede solo testo che ha davanti; un testo descritto in chat (DICHIARATO) o ricostruito (IPOTESI, PROPOSTA) non si cita fra virgolette."
+        },
+        {
+          "id": "IE2-tipo-modifica",
+          "type": "allowed_values",
+          "fields": ["tipo_modifica"],
+          "values": ["linguistica", "terminologica", "strutturale", "quesito_sostanziale"],
+          "message": "tipo_modifica è linguistica, terminologica, strutturale oppure quesito_sostanziale",
+          "why": "Distinguere le modifiche di forma dai quesiti sostanziali è il compito dichiarato dalla skill; il vocabolario chiuso rende applicabili IE3 e IE4."
+        },
+        {
+          "id": "IE3-dati-identici",
+          "type": "same_tokens",
+          "fields": ["testo_originale", "testo_proposto"],
+          "kinds": ["numbers", "dates", "amounts", "acronyms", "links"],
+          "unless": {"field": "tipo_modifica", "value_in": ["quesito_sostanziale"]},
+          "message": "numeri, date, importi, sigle e link restano identici (anche nella forma) fra testo originale e testo proposto; un cambiamento di dato è un quesito_sostanziale",
+          "why": "Brief, decisione 6: una revisione linguistica non cambia i dati in silenzio e non aggiunge contenuto (riferimenti, cifre, link)."
+        },
+        {
+          "id": "IE4-quesito",
+          "type": "implies",
+          "if": {"field": "tipo_modifica", "value_in": ["quesito_sostanziale"]},
+          "then": [
+            {"field": "testo_proposto", "status_in": ["PROPOSTA"], "note_matches": "quesit"},
+            {"field": "verifica_necessaria", "status_in": ["PROPOSTA"]}
+          ],
+          "message": "una modifica sostanziale è un quesito all'autore: testo_proposto PROPOSTA con nota che lo dice e verifica_necessaria proposta",
+          "why": "Brief, decisione 6: una modifica sostanziale non si applica in silenzio; resta una proposta da confermare."
+        },
+        {
+          "id": "IE5-niente-testo-niente-proposta",
+          "type": "implies",
+          "if": {"field": "testo_originale", "status_not_in": ["VERIFICATO"]},
+          "then": {"field": "testo_proposto", "has_value": false},
+          "message": "senza un testo incollato, esaminato e datato non si propone un testo",
+          "why": "Brief, decisione 6: senza testo l'esito è BLOCCATO_DA_DATI; una proposta senza originale sarebbe contenuto inventato."
+        },
+        {
+          "id": "IE6-stati-proposta",
+          "type": "allowed_status",
+          "fields": ["testo_proposto"],
+          "statuses": ["PROPOSTA", "DICHIARATO", "DECISIONE_APPROVATA", "NON_APPLICABILE"],
+          "message": "il testo proposto è una PROPOSTA della skill, una formulazione DICHIARATO dall'utente o una DECISIONE_APPROVATA; NON_APPLICABILE se non si propone nulla",
+          "why": "Una riformulazione non è un fatto verificabile né un dato che l'utente debba fornire."
+        },
+        {
+          "id": "IE7-proposta-motivata",
+          "type": "implies",
+          "if": {"field": "testo_proposto", "has_value": true},
+          "then": [
+            {"field": "tipo_modifica", "has_value": true},
+            {"field": "motivo", "has_value": true}
+          ],
+          "message": "ogni testo proposto ha tipo_modifica e motivo",
+          "why": "Il revisore umano deve poter accettare o respingere ogni modifica sapendo di che tipo è e perché è proposta."
+        },
+        {
+          "id": "IE8-stati-classificazione",
+          "type": "allowed_status",
+          "fields": ["tipo_modifica", "motivo"],
+          "statuses": ["PROPOSTA", "DICHIARATO", "DECISIONE_APPROVATA", "NON_APPLICABILE"],
+          "message": "tipo e motivo della modifica sono proposti dalla skill, dichiarati dall'utente o approvati; mai VERIFICATO",
+          "why": "Classificazione e motivo sono il giudizio editoriale della skill, non fatti letti in una fonte."
+        },
+        {
+          "id": "IE9-posizione",
+          "type": "allowed_status",
+          "fields": ["posizione"],
+          "statuses": ["VERIFICATO", "DICHIARATO", "MANCANTE", "NON_APPLICABILE"],
+          "message": "la posizione è letta nel testo esaminato (VERIFICATO) o indicata dall'utente (DICHIARATO)",
+          "why": "posizione è un campo di fonte: riportare «paragrafo 3» o «art. 2» è ammesso solo se letto nel testo o dichiarato."
+        },
+        {
+          "id": "IE10-verifica-necessaria",
+          "type": "allowed_status",
+          "fields": ["verifica_necessaria"],
+          "statuses": ["PROPOSTA", "DECISIONE_APPROVATA", "NON_APPLICABILE"],
+          "message": "la verifica necessaria è una proposta (per esempio la conferma dell'autore), oppure NON_APPLICABILE",
+          "why": "È il passo successivo suggerito dalla skill, non un fatto."
+        },
+        {
+          "id": "IE11-nessun-giudizio-negativo-aggiunto",
+          "type": "forbidden_text",
+          "fields": ["testo_proposto"],
+          "parts": ["value"],
+          "patterns": ["\\bcaren\\w*", "\\binefficac\\w*", "\\binadegua\\w*", "\\binsufficien\\w*", "\\bnon\\s+conform\\w*", "\\bnon\\s+(funzion|attuat|operativ)\\w*", "\\bviolazion\\w*"],
+          "unless": {"field": "testo_originale", "value_matches": "caren|inefficac|inadegua|insufficien|non\\s+conform|non\\s+(funzion|attuat|operativ)|violazion"},
+          "message": "il testo proposto non introduce carenze, inefficacia o violazioni che il testo originale non afferma",
+          "why": "Brief, decisione 6: l'assenza di prova non diventa carenza accertata. testo_proposto è un campo citato, escluso dai divieti comuni: questa regola lo copre."
+        },
+        {
+          "id": "IE12-nessun-giudizio-positivo-aggiunto",
+          "type": "forbidden_text",
+          "fields": ["testo_proposto"],
+          "parts": ["value"],
+          "patterns": ["\\bconform\\w*", "\\badegua\\w*", "\\befficac\\w*", "\\bgarantit\\w*", "\\bgarantisc\\w*", "\\bidone\\w*", "\\bin regola\\b"],
+          "unless": {"field": "testo_originale", "value_matches": "conform|adegua|efficac|garanti|idone|in regola"},
+          "message": "il testo proposto non introduce conformità, adeguatezza, efficacia o garanzie che il testo originale non afferma",
+          "why": "Una riformulazione non aggiunge conclusioni: chi rivede la forma non attesta il merito."
+        }
+      ]
     }
   }
 }
