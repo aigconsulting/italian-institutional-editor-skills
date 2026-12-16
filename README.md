@@ -2,7 +2,7 @@
 
 Catalogo di 1 skill per la redazione e la revisione di testi istituzionali italiani, nel perimetro delle skill AIGConsulting.
 
-**Stato:** skill metodologica in revisione, allineata al modello pilota degli altri repo di skill AIGConsulting. Produce schede di modifiche proposte, non pareri, attestazioni né controlli di legittimità.
+**Stato:** skill metodologica in revisione, allineata al modello pilota degli altri repo di skill AIGConsulting; corretta dopo la prima prova cieca (2026-12-16). Produce schede di modifiche proposte, non pareri, attestazioni né controlli di legittimità.
 
 ## Skill disponibili
 
@@ -53,4 +53,4 @@ python3 /percorso/skills-core/scripts/check_status_vocabulary.py . --strict
 
 ## Progetto e limiti
 
-I casi di prova di [`italian-institutional-editor/references/test-cases.md`](italian-institutional-editor/references/test-cases.md) non sono ancora stati eseguiti con un agente isolato. La presenza di `SKILL.md` non certifica il risultato prodotto da un agente; servono revisione metodologica e prove comportamentali.
+I casi di prova di [`italian-institutional-editor/references/test-cases.md`](italian-institutional-editor/references/test-cases.md) sono stati eseguiti una volta con un agente isolato (prima prova cieca del 2026-12-16: validatore 9/10 PASS al primo esito, 9/10 come atteso); SKILL, contratto, validatore comune e colonna Atteso sono stati corretti di conseguenza e i casi vanno rieseguiti. Risultati e commit in [`italian-institutional-editor/references/eval-results.md`](italian-institutional-editor/references/eval-results.md). La presenza di `SKILL.md` non certifica il risultato prodotto da un agente; servono revisione metodologica e prove comportamentali.
