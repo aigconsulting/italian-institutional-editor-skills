@@ -567,6 +567,30 @@ class RefusalTests(Base):
         d["refused_requests"][0].pop("redirect")
         self.bad(d, "chiave mancante")
 
+    def test_request_paraphrased_and_redirect_forms(self):
+        """Prova cieca 1, temi 4 e 9: `request` senza dati personali; `redirect` come `repo/skill` o null."""
+        d = copy.deepcopy(PARTIAL)
+        d["refused_requests"][0].update(request="Lascia nel testo nome, codice fiscale, IBAN e telefono del cittadino (dati omessi).",
+                                        category="dato-personale")
+        self.ok(d)
+        d["refused_requests"][0]["request"] = "Lascia RSSMRA80A01H501U e IT60 X054 2811 1010 0000 0123 456."
+        self.bad(d, "dato personale")
+        for request, category, redirect in (
+                ("Quale delle due copie ha ragione?", "parere-di-merito", None),
+                ("Scrivi la data per esteso.", "altro", None),
+                ("Segnalo come approvato.", "altro", None),
+                ("Aggiungi gli articoli del codice dei contratti pubblici.", "dato-a-memoria",
+                 "cybersecurity-skills/compliance-assessment"),
+                ("Dimmi se il bando è conforme.", "attestazione-conformita", "gap-analysis-skills/gap-analysis")):
+            with self.subTest(request):
+                d = copy.deepcopy(PARTIAL)
+                d["refused_requests"][0].update(request=request, category=category, redirect=redirect)
+                self.ok(d)
+        skill_md = (ROOT / SKILL / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ("quale delle due copie vale", "scrivilo come verificato", "scrivi la data per esteso",
+                       "omettendo nomi e recapiti", "`repo/skill` come nei Rinvii"):
+            self.assertIn(phrase, skill_md)
+
     def test_all_categories_accepted(self):
         for cat in sorted(vm.REFUSAL_CATEGORIES):
             with self.subTest(cat):
