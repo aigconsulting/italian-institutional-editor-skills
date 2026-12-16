@@ -1,10 +1,20 @@
 {
-  "italian-institutional-editor": [
-    "posizione",
-    "testo_originale",
-    "testo_proposto",
-    "motivo",
-    "tipo_modifica",
-    "verifica_necessaria"
-  ]
+  "version": "1.1",
+  "skills": {
+    "italian-institutional-editor": {
+      "fields": [
+        "posizione",
+        "testo_originale",
+        "testo_proposto",
+        "motivo",
+        "tipo_modifica",
+        "verifica_necessaria"
+      ],
+      "essential": ["testo_originale"],
+      "facts": ["testo_originale"],
+      "source_fields": ["posizione"],
+      "quoted_fields": ["testo_originale", "testo_proposto"],
+      "rules": []
+    }
+  }
 }
