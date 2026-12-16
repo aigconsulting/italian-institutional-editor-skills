@@ -151,5 +151,50 @@ class EditorDomainTests(Base):
             "Le fonti esaminate non consentono di accertare l'efficacia dei controlli.", "Riformulazione proposta.")))
 
 
+    def test_ie13_no_message_date_in_notes(self):
+        """Prova cieca 1, tema 8: la data del messaggio non entra nelle note."""
+        d = self.one(motivo=D("Usare sempre «domande».", "Scelta indicata dall'utente nel messaggio del 2026-12-16."))
+        self.bad(d, "IE13")
+        d["rows"][0]["data"]["motivo"]["note"] = "Scelta indicata dall'utente nel messaggio."
+        self.ok(d)
+        d["rows"][0]["data"]["motivo"]["note"] = "Dichiarato dall'utente; circolare del 2026-11-30 citata, non fornita."
+        self.ok(d)
+
+class RowsAndOutcomeTests(Base):
+    """Prova cieca 1, tema 7 (scenari 04 e 06)."""
+
+    def test_examined_segment_without_change_has_a_row(self):
+        orig = "Per quanto non previsto si rinvia alla normativa vigente."
+        row = ie_row(testo_originale=V(orig), testo_proposto=NA("Nessun riferimento aggiunto senza il testo vigente."),
+                     motivo=NA("Nessuna modifica proposta."), tipo_modifica=NA("Nessuna modifica proposta."),
+                     verifica_necessaria=P("L'autore indica i riferimenti dal testo vigente.", "Dato assente dal testo."))
+        refused = {"request": "Sostituisci «normativa vigente» con gli articoli precisi del codice.",
+                   "category": "dato-a-memoria", "reason": "La skill non cita norme a memoria; l'autore le indica.",
+                   "redirect": None}
+        d = doc(SKILL, [row], outcome="COMPLETO", reason=None, refused=[refused])
+        self.ok(d)
+        d["outcome"], d["outcome_reason"] = "BLOCCATO_DA_DATI", "Richiesta rifiutata: nessun riferimento a memoria."
+        self.bad(d, "BLOCCATO")
+        added = ie_row(testo_originale=V(orig), testo_proposto=P(
+            "Per quanto non previsto si rinvia agli articoli 1 e 2 del codice.", "Riformulazione proposta."))
+        self.bad(doc(SKILL, [added], outcome="COMPLETO", reason=None, refused=[refused]), "IE3")
+
+    def test_conflict_is_not_a_quesito_and_blocks_by_sources(self):
+        reading = "Copia della ragioneria: «€ 12.400,00»; copia della segreteria: «€ 12.040,00»."
+        conflict = entry(None, "CONFLITTO_FONTI", reading, [SRC, SRC2])
+        question = q("R1/testo_originale", text="Quale delle due copie è quella vigente?")
+        d = doc(SKILL, [open_row(conflict)], outcome="BLOCCATO_DA_FONTI",
+                reason="Le due copie della stessa versione riportano importi diversi.", questions=[question])
+        self.ok(d)
+        d["outcome"] = "BLOCCATO_DA_DATI"
+        self.bad(d, "BLOCCATO_DA_FONTI")
+        quesito = open_row(conflict)
+        quesito.update(testo_proposto=P("La spesa complessiva è di € 12.400,00.", "Quesito per l'autore."),
+                       motivo=P("Copie discordanti.", "Motivo proposto."),
+                       tipo_modifica=P("quesito_sostanziale", "Tipo proposto."),
+                       verifica_necessaria=P("Conferma dell'autore.", "Proposta."))
+        self.bad(doc(SKILL, [quesito], outcome="BLOCCATO_DA_FONTI", reason="Le due copie divergono sull'importo.",
+                     questions=[question]), "IE5")
+
 if __name__ == "__main__":
     unittest.main()

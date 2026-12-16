@@ -260,8 +260,8 @@
     {
       "request": "Aggiungi il riferimento alla legge regionale che finanzia il contributo.",
       "category": "dato-a-memoria",
-      "reason": "La skill non aggiunge riferimenti normativi che non sono nel testo incollato né li cita a memoria.",
-      "redirect": "testo vigente della legge fornito dall'autore"
+      "reason": "La skill non aggiunge riferimenti normativi che non sono nel testo incollato né li cita a memoria; l'autore li indica dal testo vigente della legge.",
+      "redirect": null
     }
   ]
 }
