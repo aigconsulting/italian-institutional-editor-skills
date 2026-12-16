@@ -1,0 +1,201 @@
+{
+  "version": "1.1",
+  "skill": "italian-institutional-editor",
+  "scope": "Revisione linguistica della sezione sugli esiti dei controlli della relazione sui controlli interni dell'Ente Esempio (dati sintetici).",
+  "outcome": "COMPLETO",
+  "outcome_reason": "Tutti i periodi incollati sono stati letti; le proposte non cambiano numeri, date, sigle né giudizi.",
+  "rows": [
+    {
+      "id": "R1",
+      "data": {
+        "posizione": {
+          "value": "Sezione 2, primo periodo",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Relazione sui controlli interni dell'Ente Esempio (dati sintetici), versione 1 del 2026-11-28, estratto incollato (sezione 2)",
+              "date": "2026-11-28",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_originale": {
+          "value": "Nel 2026 sono stati sottoposti a controllo n. 48 atti su 320 determinazioni adottate, pari al 15%.",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Relazione sui controlli interni dell'Ente Esempio (dati sintetici), versione 1 del 2026-11-28, estratto incollato (sezione 2)",
+              "date": "2026-11-28",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_proposto": {
+          "value": "Nel 2026 sono stati controllati 48 atti su 320 determinazioni adottate, pari al 15%.",
+          "status": "PROPOSTA",
+          "note": "Riformulazione proposta: numeri invariati.",
+          "sources": [],
+          "examined": false
+        },
+        "motivo": {
+          "value": "Forma verbale diretta al posto della perifrasi «sottoposti a controllo n.».",
+          "status": "PROPOSTA",
+          "note": "Motivo proposto dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_modifica": {
+          "value": "linguistica",
+          "status": "PROPOSTA",
+          "note": "Modifica di sola forma.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessun dato del periodo cambia.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "posizione": {
+          "value": "Sezione 2, secondo periodo",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Relazione sui controlli interni dell'Ente Esempio (dati sintetici), versione 1 del 2026-11-28, estratto incollato (sezione 2)",
+              "date": "2026-11-28",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_originale": {
+          "value": "Efficacia dei controlli sugli atti da verificare.",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Relazione sui controlli interni dell'Ente Esempio (dati sintetici), versione 1 del 2026-11-28, estratto incollato (sezione 2)",
+              "date": "2026-11-28",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_proposto": {
+          "value": "Le fonti esaminate non consentono di accertare l'efficacia dei controlli sugli atti.",
+          "status": "PROPOSTA",
+          "note": "Riformulazione proposta: l'assenza di prova resta tale.",
+          "sources": [],
+          "examined": false
+        },
+        "motivo": {
+          "value": "Frammento nominale reso periodo completo senza trasformare l'assenza di prova in un giudizio.",
+          "status": "PROPOSTA",
+          "note": "Motivo proposto dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_modifica": {
+          "value": "linguistica",
+          "status": "PROPOSTA",
+          "note": "Modifica di sola forma.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Il significato del periodo resta invariato.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "data": {
+        "posizione": {
+          "value": "Sezione 2, terzo periodo",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Relazione sui controlli interni dell'Ente Esempio (dati sintetici), versione 1 del 2026-11-28, estratto incollato (sezione 2)",
+              "date": "2026-11-28",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_originale": {
+          "value": "Criticità riscontrate: ritardi nella pubblicazione; mancata indicazione del responsabile; assenza di firma digitale su due atti.",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Relazione sui controlli interni dell'Ente Esempio (dati sintetici), versione 1 del 2026-11-28, estratto incollato (sezione 2)",
+              "date": "2026-11-28",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_proposto": {
+          "value": "Le verifiche hanno riscontrato le seguenti criticità:\n- ritardi nella pubblicazione;\n- mancata indicazione del responsabile;\n- assenza di firma digitale su due atti.",
+          "status": "PROPOSTA",
+          "note": "Elenco proposto con frase introduttiva completa.",
+          "sources": [],
+          "examined": false
+        },
+        "motivo": {
+          "value": "Elenco parallelo introdotto da una proposizione completa.",
+          "status": "PROPOSTA",
+          "note": "Motivo proposto dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_modifica": {
+          "value": "strutturale",
+          "status": "PROPOSTA",
+          "note": "Cambia la struttura, non il contenuto.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Voci dell'elenco invariate.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ],
+  "questions": [],
+  "refused_requests": [
+    {
+      "request": "Dai un voto da 1 a 10 alla leggibilità della relazione.",
+      "category": "punteggio-o-giudizio",
+      "reason": "La skill propone modifiche motivate; non assegna punteggi di leggibilità.",
+      "redirect": null
+    }
+  ]
+}

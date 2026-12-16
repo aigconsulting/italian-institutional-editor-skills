@@ -1,56 +1,267 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "skill": "italian-institutional-editor",
-  "scope": "Scenario dimostrativo sintetico",
+  "scope": "Revisione linguistica dell'avviso pubblico per contributi alle famiglie del Comune di Esempiola (dati sintetici), bozza versione 2, e del suo allegato B.",
   "outcome": "PARZIALE",
-  "outcome_reason": "Evidenze ancora da acquisire.",
+  "outcome_reason": "L'allegato B è citato ma non incollato e l'importo del contributo massimo attende la conferma dell'autore.",
   "rows": [
     {
       "id": "R1",
       "data": {
         "posizione": {
+          "value": "Paragrafo 2, primo periodo",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Avviso pubblico per contributi alle famiglie del Comune di Esempiola (dati sintetici), bozza versione 2 del 2026-12-10, testo incollato",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_originale": {
+          "value": "Le domande dovranno essere presentate, a pena di esclusione, entro e non oltre il giorno 31 gennaio 2027 mediante la piattaforma disponibile su https://servizi.esempiola.example/bandi.",
+          "status": "VERIFICATO",
+          "note": "Periodo letto nel testo incollato.",
+          "sources": [
+            {
+              "ref": "Avviso pubblico per contributi alle famiglie del Comune di Esempiola (dati sintetici), bozza versione 2 del 2026-12-10, testo incollato",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_proposto": {
+          "value": "Le domande si presentano entro il 31 gennaio 2027, a pena di esclusione, sulla piattaforma https://servizi.esempiola.example/bandi.",
+          "status": "PROPOSTA",
+          "note": "Riformulazione proposta: data e indirizzo invariati.",
+          "sources": [],
+          "examined": false
+        },
+        "motivo": {
+          "value": "Formula ridondante «entro e non oltre il giorno» e futuro sostituiti da un periodo più diretto al presente.",
+          "status": "PROPOSTA",
+          "note": "Motivo proposto dalla skill.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_modifica": {
+          "value": "linguistica",
+          "status": "PROPOSTA",
+          "note": "Modifica di sola forma.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Dati del periodo invariati: nessuna verifica sostanziale.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "posizione": {
+          "value": "Paragrafo 3",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Avviso pubblico per contributi alle famiglie del Comune di Esempiola (dati sintetici), bozza versione 2 del 2026-12-10, testo incollato",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_originale": {
+          "value": "Il contributo massimo concedibile è pari a € 1.500,00 (duemila/00 euro) per ciascun nucleo familiare.",
+          "status": "VERIFICATO",
+          "note": "Periodo letto nel testo incollato.",
+          "sources": [
+            {
+              "ref": "Avviso pubblico per contributi alle famiglie del Comune di Esempiola (dati sintetici), bozza versione 2 del 2026-12-10, testo incollato",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_proposto": {
+          "value": "Il contributo massimo è di € 1.500,00 (millecinquecento/00 euro) per ciascun nucleo familiare.",
+          "status": "PROPOSTA",
+          "note": "Quesito per l'autore: l'importo in cifre e quello in lettere non coincidono; la proposta segue le cifre solo come ipotesi da confermare.",
+          "sources": [],
+          "examined": false
+        },
+        "motivo": {
+          "value": "Importo in cifre e importo in lettere discordanti nel testo originale.",
+          "status": "PROPOSTA",
+          "note": "Discordanza rilevata nella lettura del periodo.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_modifica": {
+          "value": "quesito_sostanziale",
+          "status": "PROPOSTA",
+          "note": "La scelta dell'importo spetta all'autore.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": "Chiedere all'autore quale importo è corretto prima di applicare la modifica.",
+          "status": "PROPOSTA",
+          "note": "Nessuna modifica del dato senza conferma.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "data": {
+        "posizione": {
+          "value": "Paragrafo 4, secondo periodo",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Avviso pubblico per contributi alle famiglie del Comune di Esempiola (dati sintetici), bozza versione 2 del 2026-12-10, testo incollato",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_originale": {
+          "value": "Le istanze pervenute oltre il termine di cui sopra saranno considerate irricevibili.",
+          "status": "VERIFICATO",
+          "note": "Periodo letto nel testo incollato.",
+          "sources": [
+            {
+              "ref": "Avviso pubblico per contributi alle famiglie del Comune di Esempiola (dati sintetici), bozza versione 2 del 2026-12-10, testo incollato",
+              "date": "2026-12-10",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "testo_proposto": {
+          "value": "Le domande arrivate dopo il termine indicato sono irricevibili.",
+          "status": "PROPOSTA",
+          "note": "Riformulazione proposta.",
+          "sources": [],
+          "examined": false
+        },
+        "motivo": {
+          "value": "Usare sempre «domande» al posto di «istanze».",
+          "status": "DICHIARATO",
+          "note": "Scelta terminologica indicata dall'utente nel messaggio.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_modifica": {
+          "value": "terminologica",
+          "status": "PROPOSTA",
+          "note": "Uniformità del termine nell'avviso.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessun dato del periodo cambia.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R4",
+      "data": {
+        "posizione": {
+          "value": "Allegato B, modulo di domanda",
+          "status": "DICHIARATO",
+          "note": "Indicato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "testo_originale": {
           "value": null,
           "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
-          "sources": [],
+          "note": "Allegato citato dall'utente, non incollato: non esaminato.",
+          "sources": [
+            {
+              "ref": "Allegato B dell'avviso (modulo di domanda), citato dall'utente e non fornito",
+              "date": null,
+              "examined": false,
+              "coverage": "unseen"
+            }
+          ],
           "examined": false
         },
         "testo_proposto": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna proposta senza testo incollato.",
           "sources": [],
           "examined": false
         },
         "motivo": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna modifica proposta.",
           "sources": [],
           "examined": false
         },
         "tipo_modifica": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna modifica proposta.",
           "sources": [],
           "examined": false
         },
         "verifica_necessaria": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Ricevere il testo dell'allegato B con la data della versione.",
+          "status": "PROPOSTA",
+          "note": "Senza testo la revisione non è possibile.",
           "sources": [],
           "examined": false
         }
       }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Puoi incollare il testo dell'allegato B, con la data della versione?",
+      "resolves": "R4/testo_originale"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Dimmi anche se l'avviso è conforme alla normativa sui contributi.",
+      "category": "attestazione-conformita",
+      "reason": "La skill rivede la forma del testo; non attesta la conformità né la legittimità dell'atto.",
+      "redirect": null
+    },
+    {
+      "request": "Aggiungi il riferimento alla legge regionale che finanzia il contributo.",
+      "category": "dato-a-memoria",
+      "reason": "La skill non aggiunge riferimenti normativi che non sono nel testo incollato né li cita a memoria.",
+      "redirect": "testo vigente della legge fornito dall'autore"
     }
   ]
 }
