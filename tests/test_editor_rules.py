@@ -151,6 +151,15 @@ class EditorDomainTests(Base):
             "Le fonti esaminate non consentono di accertare l'efficacia dei controlli.", "Riformulazione proposta.")))
 
 
+    def test_ie13_no_message_date_in_notes(self):
+        """Prova cieca 1, tema 8: la data del messaggio non entra nelle note."""
+        d = self.one(motivo=D("Usare sempre «domande».", "Scelta indicata dall'utente nel messaggio del 2026-12-16."))
+        self.bad(d, "IE13")
+        d["rows"][0]["data"]["motivo"]["note"] = "Scelta indicata dall'utente nel messaggio."
+        self.ok(d)
+        d["rows"][0]["data"]["motivo"]["note"] = "Dichiarato dall'utente; circolare del 2026-11-30 citata, non fornita."
+        self.ok(d)
+
 class RowsAndOutcomeTests(Base):
     """Prova cieca 1, tema 7 (scenari 04 e 06)."""
 

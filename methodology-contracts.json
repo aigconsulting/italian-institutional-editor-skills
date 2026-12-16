@@ -121,6 +121,15 @@
           "unless": {"field": "testo_originale", "value_matches": "conform|adegua|efficac|garanti|idone|in regola"},
           "message": "il testo proposto non introduce conformità, adeguatezza, efficacia o garanzie che il testo originale non afferma",
           "why": "Una riformulazione non aggiunge conclusioni: chi rivede la forma non attesta il merito."
+        },
+        {
+          "id": "IE13-data-del-messaggio",
+          "type": "forbidden_text",
+          "fields": ["*"],
+          "parts": ["note"],
+          "patterns": ["\\bmessagg\\w*\\s+(dell'utente\\s+)?del\\s+\\d{4}-\\d{2}-\\d{2}\\b"],
+          "message": "la nota cita il messaggio senza aggiungere una data che l'utente non ha scritto («dichiarato dall'utente nel messaggio»)",
+          "why": "Prova cieca 1, tema 8: nelle altre skill 59 note DICHIARATO riportavano «messaggio del 2026-12-16», copiato dagli esempi; la data del messaggio non è un dato dell'utente né la data di una fonte. Gli esempi dell'editor già la omettevano: la regola lo mantiene."
         }
       ]
     }

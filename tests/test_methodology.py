@@ -26,7 +26,7 @@ IE = CONTRACTS[SKILL]
 REFS = ROOT / SKILL / "references"
 PARTIAL = json.loads((REFS / "example.json").read_text(encoding="utf-8"))
 COMPLETE = json.loads((REFS / "example-complete.json").read_text(encoding="utf-8"))
-MSG = "Dichiarato dall'utente nel messaggio del 2026-12-16."
+MSG = "Dichiarato dall'utente nel messaggio."
 SRC = {"ref": "Circolare di prova, revisione 1 del 2026-10-01, testo incollato", "date": "2026-10-01",
        "examined": True, "coverage": "extract"}
 SRC2 = {"ref": "Circolare di prova, copia protocollata del 2026-10-01, testo incollato da un altro ufficio", "date": "2026-10-01",
