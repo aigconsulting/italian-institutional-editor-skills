@@ -1,0 +1,10 @@
+{
+  "italian-institutional-editor": [
+    "posizione",
+    "testo_originale",
+    "testo_proposto",
+    "motivo",
+    "tipo_modifica",
+    "verifica_necessaria"
+  ]
+}
