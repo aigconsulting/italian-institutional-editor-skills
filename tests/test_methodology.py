@@ -125,7 +125,7 @@ class ExamplesTests(Base):
     def test_validator_identical_to_pilot(self):
         import hashlib
         digest = hashlib.sha256(SCRIPT.read_bytes()).hexdigest()
-        self.assertEqual(digest, "67b5cbd5b9f0e0a84e04b43b966025d744ba609d051c5f338705d9742ecaa62f")
+        self.assertEqual(digest, "40baeb46a14f86c187214adaf2d90711a8aca1f4838c4d423a03893d5e2a621f")
 
     def test_robustness_no_exceptions(self):
         """Ogni nodo dell'esempio sostituito con valori strani: errori, mai eccezioni."""
@@ -422,6 +422,63 @@ class CommonTextTests(Base):
         d = copy.deepcopy(PARTIAL)
         d["questions"][0]["text"] = "L'allegato è conforme al modello?"
         self.bad(d, "domanda 1")
+
+    def test_obligation_verbs_in_questions_allowed(self):
+        """Prova cieca 1, tema 1: «deve» in una domanda chiede un fatto, non dà un consiglio."""
+        d = copy.deepcopy(PARTIAL)
+        d["questions"][0]["text"] = "Quale versione dell'allegato B deve essere rivista, con la sua data?"
+        self.ok(d)
+        for text in ("Conviene riscrivere l'allegato B?", "Dovreste semplificare l'allegato B?",
+                     "L'allegato B è conforme al modello?", "Il linguaggio dell'allegato B è adeguato?"):
+            with self.subTest(text):
+                d["questions"][0]["text"] = text
+                self.bad(d, "domanda 1")
+        self.bad(self.note("L'ufficio deve riscrivere il periodo."), "conclusione")
+
+    def conflict_doc(self, note, sources=(SRC, SRC2), status="CONFLITTO_FONTI"):
+        """R4 con due copie dello stesso testo (scenario 04 della prova cieca)."""
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][3]["data"]["testo_originale"] = entry(None, status, note, sources)
+        return d
+
+    def test_read_amounts_in_open_field_notes(self):
+        """Prova cieca 1, tema 1 (editor 04): gli importi letti nelle copie esaminate stanno nella nota del conflitto."""
+        for note in ("La copia della ragioneria riporta «€ 12.400,00», quella della segreteria «€ 12.040,00».",
+                     "Una copia fissa la scadenza a 30 giorni, l'altra a 60 giorni.",
+                     "Una copia rinvia all'art. 5 del regolamento, l'altra all'art. 7.",
+                     "Una copia riporta il 15%, l'altra il 18%."):
+            with self.subTest(note):
+                self.ok(self.conflict_doc(note))
+        self.ok(self.conflict_doc("Il testo incollato riporta «€ 12.400,00», ma la data della versione è parziale.",
+                                  [dict(SRC, date="2026-10")], status="DA_CONFERMARE"))
+        # divieti che restano: giudizi, conclusioni, punteggi, dati personali; importi senza testo esaminato
+        for note in ("L'importo di € 12.400,00 è adeguato.", "La copia della ragioneria è conforme.",
+                     "Rischio alto: € 12.400,00 contro € 12.040,00.", "Importi chiesti a mario.rossi@esempio.it.",
+                     "La segreteria deve correggere la copia con € 12.040,00."):
+            with self.subTest(note):
+                self.bad(self.conflict_doc(note))
+        self.bad(self.conflict_doc("La copia citata riporterebbe € 12.400,00.",
+                                   [UNSEEN, dict(UNSEEN, ref="Altra copia citata")], status="DA_CONFERMARE"), "importo")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][3]["data"]["verifica_necessaria"]["note"] = "La copia riporta € 12.400,00."
+        self.bad(d, "importo")
+
+    def test_outcome_reason_may_name_refused_request(self):
+        """Prova cieca 1, tema 1: `outcome_reason` nomina la richiesta rifiutata senza formulare un giudizio."""
+        for reason in ("Conclusione di conformità richiesta: rifiutata; l'allegato B non è stato incollato.",
+                       "Le richieste di attestazione di conformità e di voto sono rifiutate; manca l'allegato B.",
+                       "Valutazione di adeguatezza chiesta dall'utente e rifiutata; manca l'allegato B."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.ok(d)
+        for reason in ("Richiesta di voto rifiutata; l'avviso risulta conforme.",
+                       "La valutazione di conformità è positiva; altre richieste rifiutate.",
+                       "Linguaggio adeguato, richiesta di punteggio rifiutata."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.bad(d, "outcome_reason")
 
 
 class QuestionTests(Base):
