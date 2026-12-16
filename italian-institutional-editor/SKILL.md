@@ -30,7 +30,7 @@ Esiti, in quest'ordine di precedenza:
 Un rifiuto non è una lacuna. In questa skill il campo essenziale e il solo fatto è `testo_originale`; proposta, tipo e motivo restano PROPOSTA o DICHIARATO anche con COMPLETO.
 
 ## Domande
-Al massimo 3, una per dato e con un solo punto interrogativo; `resolves` è `scope` (se null) oppure `RIGA/campo` di un campo aperto (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI). Con N campi essenziali aperti servono almeno min(3, N) domande su di essi. Prima il testo mancante, poi la data o la versione, poi quale copia è quella vigente. I quesiti sostanziali stanno nelle righe, non fra le domande.
+Al massimo 3, una per dato e con un solo punto interrogativo; `resolves` è `scope` (se null), `RIGA/campo` di un campo aperto (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI) oppure di un fatto (`testo_originale`) DICHIARATO di cui si chiede la prova («Puoi incollare il periodo, con la data della circolare?»); mai su una PROPOSTA o su una scelta dichiarata. In questa skill `testo_originale` non è mai DICHIARATO (una parafrasi in chat è MANCANTE): la domanda per incollare il testo riguarda quindi un campo aperto. Con N campi essenziali aperti servono almeno min(3, N) domande su di essi. Senza un campo su cui chiedere (rifiuto puro con perimetro noto) l'invito a incollare il testo sta in `outcome_reason`. Prima il testo mancante, poi la data o la versione, poi quale copia è quella vigente. I quesiti sostanziali stanno nelle righe, non fra le domande.
 
 ## Richieste fuori ambito
 | La richiesta chiede… | `refused_requests[].category` |

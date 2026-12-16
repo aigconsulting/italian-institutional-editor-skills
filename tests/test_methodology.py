@@ -501,6 +501,20 @@ class QuestionTests(Base):
                 fn(d)
                 self.bad(d)
 
+    def test_question_on_declared_fact(self):
+        """Prova cieca 1, tema 2: la prova si chiede solo per un fatto DICHIARATO, mai per una scelta dichiarata.
+
+        L'unico fatto dell'editor, `testo_originale`, non può essere DICHIARATO (IE1): la domanda per incollare
+        il testo resta su un campo aperto (MANCANTE)."""
+        self.assertEqual(IE["facts"], ["testo_originale"])
+        d = copy.deepcopy(PARTIAL)
+        self.assertEqual(d["rows"][2]["data"]["motivo"]["status"], "DICHIARATO")
+        d["questions"].append(q("R3/motivo", "Q2", "Puoi incollare la nota dell'ufficio sulla scelta terminologica?"))
+        self.bad(d, "prova di un fatto DICHIARATO")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][3]["data"]["testo_originale"] = D("Le domande vanno presentate entro trenta giorni, più o meno.")
+        self.bad(d, "IE1")
+
     def test_minimum_questions_on_open_essentials(self):
         d = copy.deepcopy(PARTIAL)
         d["questions"] = []
